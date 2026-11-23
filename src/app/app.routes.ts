@@ -4,5 +4,5 @@ import { Login } from './login/login';
 
 export const routes: Routes = [
   { path: '', component: UsersList },
-  { path: '', component: Login },
+  { path: 'login', component: Login },
 ];
