@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 const TOKEN_KEY = 'token';
 const USERNAME_KEY = 'username';
@@ -7,8 +7,11 @@ const IS_LOGGED = 'true';
 
 @Injectable({ providedIn: 'root' })
 export class TokenStorageService {
+  readonly logged = signal(Boolean(localStorage.getItem(IS_LOGGED_IN)));
+
   public clear(): void {
     localStorage.clear();
+    this.logged.set(false);
   }
   public save(token: string, username?: string): void {
     localStorage.removeItem(TOKEN_KEY);
@@ -19,6 +22,7 @@ export class TokenStorageService {
     if (username) {
       localStorage.setItem(USERNAME_KEY, username);
     }
+    this.logged.set(true);
   }
   public getToken(): string {
     const token = localStorage.getItem(TOKEN_KEY);

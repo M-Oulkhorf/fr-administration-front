@@ -1,0 +1,41 @@
+<nav class="navigation" [class.collapsed]="collapsed()">
+  <ul>
+    <li class="brand">
+      <span class="icon"><mat-icon>account_balance</mat-icon></span>
+      <span class="title">FR Administration</span>
+    </li>
+
+    @if (isLogged()) {
+      <li routerLinkActive="active">
+        <a routerLink="/users">
+          <span class="icon"><mat-icon>group</mat-icon></span>
+          <span class="title">Utilisateurs</span>
+        </a>
+      </li>
+      <li routerLinkActive="active">
+        <a routerLink="/associations">
+          <span class="icon"><mat-icon>business</mat-icon></span>
+          <span class="title">Associations</span>
+        </a>
+      </li>
+      <li routerLinkActive="active">
+        <a routerLink="/search">
+          <span class="icon"><mat-icon>search</mat-icon></span>
+          <span class="title">Rechercher</span>
+        </a>
+      </li>
+      <li routerLinkActive="active">
+        <a routerLink="/profile">
+          <span class="icon"><mat-icon>person</mat-icon></span>
+          <span class="title">Mon profil</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" (click)="logout()">
+          <span class="icon"><mat-icon>logout</mat-icon></span>
+          <span class="title">Logout</span>
+        </button>
+      </li>
+    }
+  </ul>
+</nav>
