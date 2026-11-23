@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, lastValueFrom } from 'rxjs';
 import { MatTableModule } from '@angular/material/table';
+import { ApiHelperService } from '../../app/services/api-helper.service'
 
 @Component({
   selector: 'app-users-list',
@@ -13,11 +14,9 @@ export class UsersList implements OnInit {
   displayedColumns: string[] = ['id', 'lastname', 'firstname', 'age'];
   dataSource = signal<any[]>([]);
 
-  constructor(private http: HttpClient) {}
+  constructor(private api: ApiHelperService) {}
 
   ngOnInit(): void {
-    const request: Observable<any> =
-      this.http.get('http://localhost:3000/users', { observe: 'response' });
-    lastValueFrom(request).then(response => this.dataSource.set(response.body));
+    this.api.get({ endpoint: '/users' }).then(users => this.dataSource.set(users));
   }
 }
