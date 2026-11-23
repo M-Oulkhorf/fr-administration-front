@@ -1,19 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, lastValueFrom } from 'rxjs';
 import { MatTableModule } from '@angular/material/table';
-
-export class User {
-  constructor(
-    public id: number,
-    public password: string,
-    public lastname: string,
-    public firstname: string,
-    public age: number
-  ) {}
-}
-const users: User[] = [
-  new User(0, 'mdp1', 'Doe', 'John', 23),
-  new User(1, 'mdp2', 'Doe', 'Jane', 32),
-];
 
 @Component({
   selector: 'app-users-list',
@@ -21,7 +9,15 @@ const users: User[] = [
   templateUrl: './users-list.html',
   styleUrl: './users-list.scss',
 })
-export class UsersList {
+export class UsersList implements OnInit {
   displayedColumns: string[] = ['id', 'lastname', 'firstname', 'age'];
-  dataSource = signal<User[]>(users);
+  dataSource = signal<any[]>([]);
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    const request: Observable<any> =
+      this.http.get('http://localhost:3000/users', { observe: 'response' });
+    lastValueFrom(request).then(response => this.dataSource.set(response.body));
+  }
 }
