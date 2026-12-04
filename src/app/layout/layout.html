@@ -1,0 +1,13 @@
+<div class="shell">
+  <app-nav [collapsed]="collapsed()"></app-nav>
+  <div class="main">
+    <header class="topbar">
+      <button mat-icon-button type="button" (click)="toggle()" aria-label="Afficher ou masquer le menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </header>
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
