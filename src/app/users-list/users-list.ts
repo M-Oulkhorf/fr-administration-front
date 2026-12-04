@@ -3,9 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { ApiHelperService } from '../services/api-helper.service';
-
-// À remplacer par l'import depuis '../models/models' quand le socle définira ce modèle.
-interface User { id: number; lastname: string; firstname: string; age: number; }
+import { User } from '../models/models';
 
 @Component({
   selector: 'app-users-list',

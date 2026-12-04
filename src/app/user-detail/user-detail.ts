@@ -1,11 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiHelperService } from '../services/api-helper.service';
-
-// À remplacer par l'import depuis '../models/models' quand le socle définira ces modèles.
-interface User { id: number; lastname: string; firstname: string; age: number; }
-interface Association { id: number; name: string; members: User[]; }
-interface Role { idUser: number; idAssociation: number; name: string; }
+import { Association, Role, User } from '../models/models';
 
 interface Membership { id: number; name: string; role: string; }
 
