@@ -1,0 +1,28 @@
+<section class="panel">
+  @if (notFound()) {
+    <p class="error">Association introuvable.</p>
+  } @else if (association(); as a) {
+    <h1>{{ a.name }}</h1>
+    <p>Id : {{ a.id }} — <a [routerLink]="['/associations', a.id, 'edit']">Modifier</a></p>
+
+    <h2>Membres</h2>
+    <ul>
+      @for (m of a.members; track $index) {
+        <li>{{ m.firstname }} {{ m.name }} ({{ m.age }} ans) — {{ m.role ?? 'sans rôle' }}</li>
+      } @empty {
+        <li>Aucun membre.</li>
+      }
+    </ul>
+
+    <h2>Procès-verbaux</h2>
+    @for (minute of minutes(); track minute.id) {
+      <article>
+        <h3>{{ minute.date }}</h3>
+        <p>{{ minute.content }}</p>
+        <small>{{ minute.voters.length }} votant(s)</small>
+      </article>
+    } @empty {
+      <p>Aucun procès-verbal.</p>
+    }
+  }
+</section>
