@@ -24,6 +24,7 @@ export class TokenHttpInterceptor implements HttpInterceptor {
       tap({
         error: (error) => {
           if (error instanceof HttpErrorResponse && error.status === 401) {
+            this.service.clear();   // jeton refusé : sans cela, /login renvoie vers /users en boucle
             this.router.navigateByUrl('/login');
           }
         },
