@@ -25,6 +25,8 @@ describe('Profile', () => {
     await vi.waitFor(() => expect(component.form.controls.lastname.value).toBe('Admin'));
   });
 
+  afterEach(() => localStorage.clear());   // ne pas laisser une session aux autres tests
+
   it("charge le profil de l'utilisateur connecté", () => {
     expect(api.get).toHaveBeenCalledWith({ endpoint: '/users/10' });
     expect(component.form.controls.firstname.value).toBe('Test');
