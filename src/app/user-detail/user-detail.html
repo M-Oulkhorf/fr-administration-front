@@ -1,1 +1,17 @@
-<p>user-detail works!</p>
+<section class="panel">
+  @if (notFound()) {
+    <p class="error">Utilisateur introuvable.</p>
+  } @else if (user(); as u) {
+    <h1>{{ u.firstname }} {{ u.lastname }}</h1>
+    <p>Id : {{ u.id }} — Âge : {{ u.age }} ans</p>
+    <h2>Associations</h2>
+    @if (memberships().length === 0) {
+      <p>Aucune association.</p>
+    }
+    <ul>
+      @for (m of memberships(); track m.id) {
+        <li><a [routerLink]="['/associations', m.id]">{{ m.name }}</a> — {{ m.role }}</li>
+      }
+    </ul>
+  }
+</section>

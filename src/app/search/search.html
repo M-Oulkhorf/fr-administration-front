@@ -1,1 +1,15 @@
-<p>search works!</p>
+<section class="panel">
+  <h1>Rechercher par identifiant</h1>
+  <form class="stack" [formGroup]="form" (ngSubmit)="search()">
+    <mat-form-field>
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="users">Utilisateur</mat-option>
+        <mat-option value="associations">Association</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field><mat-label>Id</mat-label><input matInput type="number" formControlName="id" /></mat-form-field>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <button mat-flat-button type="submit" [disabled]="form.invalid">Rechercher</button>
+  </form>
+</section>
