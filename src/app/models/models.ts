@@ -24,3 +24,10 @@ export interface Role {
   idAssociation: number;
   name: string;
 }
+
+export interface Minute { 
+    id: number; 
+    date: string; 
+    content: string; 
+    voters: Member[]; 
+}

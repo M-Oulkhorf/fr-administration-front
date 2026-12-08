@@ -1,1 +1,28 @@
-<p>association-edit works!</p>
+<section class="panel">
+  <h1>Modifier l'association</h1>
+  @if (message()) { <p>{{ message() }}</p> }
+
+  <form class="stack" [formGroup]="infoForm" (ngSubmit)="saveInfo()">
+    <mat-form-field><mat-label>Nom</mat-label><input matInput formControlName="name" /></mat-form-field>
+    <mat-form-field>
+      <mat-label>Membres</mat-label>
+      <mat-select formControlName="idUsers" multiple>
+        @for (u of users(); track u.id) {
+          <mat-option [value]="u.id">{{ u.firstname }} {{ u.lastname }} (#{{ u.id }})</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="infoForm.invalid">Enregistrer</button>
+  </form>
+
+  <h2>Rôles</h2>
+  @for (m of members(); track m.id) {
+    <div class="actions">
+      <mat-form-field>
+        <mat-label>{{ m.firstname }} {{ m.lastname }}</mat-label>
+        <input matInput #roleInput [value]="roleOf(m.id)" />
+      </mat-form-field>
+      <button mat-button type="button" (click)="saveRole(m, roleInput.value)">Enregistrer le rôle</button>
+    </div>
+  }
+</section>
