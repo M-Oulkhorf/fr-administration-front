@@ -1,0 +1,30 @@
+<section class="panel">
+  <header class="panel-header">
+    <h1>Associations</h1>
+    <a mat-flat-button routerLink="/associations/new">Créer une association</a>
+  </header>
+  <table mat-table [dataSource]="dataSource()">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> Id </th>
+      <td mat-cell *matCellDef="let a"> {{ a.id }} </td>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Nom </th>
+      <td mat-cell *matCellDef="let a"> {{ a.name }} </td>
+    </ng-container>
+    <ng-container matColumnDef="members">
+      <th mat-header-cell *matHeaderCellDef> Membres </th>
+      <td mat-cell *matCellDef="let a"> {{ a.members.length }} </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let a">
+        <a mat-button [routerLink]="['/associations', a.id]">Fiche</a>
+        <a mat-button [routerLink]="['/associations', a.id, 'edit']">Modifier</a>
+        <button mat-button (click)="delete(a)">Supprimer</button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</section>
