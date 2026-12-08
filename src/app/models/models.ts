@@ -5,10 +5,18 @@ export interface User {
   age: number;
 }
 
+// Membre tel que renvoyé par /associations et /associations/:id (sans id).
+export interface Member {
+  name: string;   // nom de famille
+  firstname: string;
+  age: number;
+  role: string | null;
+}
+
 export interface Association {
   id: number;
   name: string;
-  members: User[];
+  members: Member[];
 }
 
 export interface Role {
