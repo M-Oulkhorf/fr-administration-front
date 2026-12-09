@@ -1,17 +1,33 @@
 <section class="panel">
   @if (notFound()) {
-    <p class="error">Utilisateur introuvable.</p>
+    <p class="alert alert-error" role="alert">Utilisateur introuvable.</p>
   } @else if (user(); as u) {
-    <h1>{{ u.firstname }} {{ u.lastname }}</h1>
-    <p>Id : {{ u.id }} — Âge : {{ u.age }} ans</p>
-    <h2>Associations</h2>
-    @if (memberships().length === 0) {
-      <p>Aucune association.</p>
-    }
-    <ul>
-      @for (m of memberships(); track m.id) {
-        <li><a [routerLink]="['/associations', m.id]">{{ m.name }}</a> — {{ m.role }}</li>
+    <header class="panel-header">
+      <h1>{{ u.firstname }} {{ u.lastname }}</h1>
+      <a class="btn btn-outline" routerLink="/users">← Retour à la liste</a>
+    </header>
+
+    <app-collapse heading="Informations personnelles">
+      <dl class="info-grid">
+        <div><dt>Identifiant</dt><dd>{{ u.id }}</dd></div>
+        <div><dt>Prénom</dt><dd>{{ u.firstname }}</dd></div>
+        <div><dt>Nom</dt><dd>{{ u.lastname }}</dd></div>
+        <div><dt>Âge</dt><dd>{{ u.age }} ans</dd></div>
+      </dl>
+    </app-collapse>
+
+    <app-collapse heading="Associations">
+      @if (memberships().length === 0) {
+        <p class="muted">Aucune association.</p>
       }
-    </ul>
+      <ul class="plain-list">
+        @for (m of memberships(); track m.id) {
+          <li>
+            <a [routerLink]="['/associations', m.id]">{{ m.name }}</a>
+            <span class="chip chip-brand">{{ m.role }}</span>
+          </li>
+        }
+      </ul>
+    </app-collapse>
   }
 </section>

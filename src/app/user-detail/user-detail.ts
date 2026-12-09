@@ -2,12 +2,13 @@ import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiHelperService } from '../services/api-helper.service';
 import { Association, Role, User } from '../models/models';
+import { Collapse } from '../shared/collapse/collapse';
 
 interface Membership { id: number; name: string; role: string; }
 
 @Component({
   selector: 'app-user-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, Collapse],
   templateUrl: './user-detail.html',
 })
 export class UserDetail implements OnInit {

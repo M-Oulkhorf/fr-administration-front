@@ -1,0 +1,38 @@
+:host { display: block; margin-bottom: 12px; }
+
+.collapse-title { margin: 0; font-size: inherit; font-weight: inherit; }
+
+.collapse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.collapse-header:hover { background: var(--blue-dark); }
+
+.chevron { transition: transform 0.25s; }
+.open .chevron { transform: rotate(180deg); }
+
+/* animation d'ouverture : la hauteur passe de 0 à sa taille naturelle */
+.collapse-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.open .collapse-body { grid-template-rows: 1fr; }
+
+.collapse-inner { min-height: 0; overflow: hidden; }
+.collapse:not(.open) .collapse-inner { visibility: hidden; }
+.open .collapse-inner { padding: 16px 4px 4px; }

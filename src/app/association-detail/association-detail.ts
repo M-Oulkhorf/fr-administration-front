@@ -2,10 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiHelperService } from '../services/api-helper.service';
 import { Association, Minute } from '../models/models';
+import { Collapse } from '../shared/collapse/collapse';
 
 @Component({
   selector: 'app-association-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, Collapse],
   templateUrl: './association-detail.html',
 })
 export class AssociationDetail implements OnInit {

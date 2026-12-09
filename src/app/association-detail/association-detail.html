@@ -1,28 +1,46 @@
 <section class="panel">
   @if (notFound()) {
-    <p class="error">Association introuvable.</p>
+    <p class="alert alert-error" role="alert">Association introuvable.</p>
   } @else if (association(); as a) {
-    <h1>{{ a.name }}</h1>
-    <p>Id : {{ a.id }} — <a [routerLink]="['/associations', a.id, 'edit']">Modifier</a></p>
+    <header class="panel-header">
+      <h1>{{ a.name }}</h1>
+      <div class="actions">
+        <a class="btn btn-outline" routerLink="/associations">← Retour</a>
+        <a class="btn btn-primary" [routerLink]="['/associations', a.id, 'edit']">Modifier</a>
+      </div>
+    </header>
 
-    <h2>Membres</h2>
-    <ul>
-      @for (m of a.members; track $index) {
-        <li>{{ m.firstname }} {{ m.name }} ({{ m.age }} ans) — {{ m.role ?? 'sans rôle' }}</li>
+    <app-collapse heading="Informations">
+      <dl class="info-grid">
+        <div><dt>Identifiant</dt><dd>{{ a.id }}</dd></div>
+        <div><dt>Nom</dt><dd>{{ a.name }}</dd></div>
+        <div><dt>Nombre de membres</dt><dd>{{ a.members.length }}</dd></div>
+      </dl>
+    </app-collapse>
+
+    <app-collapse heading="Membres">
+      <ul class="plain-list">
+        @for (m of a.members; track $index) {
+          <li>
+            {{ m.firstname }} {{ m.name }} ({{ m.age }} ans)
+            <span class="chip chip-brand">{{ m.role ?? 'sans rôle' }}</span>
+          </li>
+        } @empty {
+          <li class="muted">Aucun membre.</li>
+        }
+      </ul>
+    </app-collapse>
+
+    <app-collapse heading="Procès-verbaux">
+      @for (minute of minutes(); track minute.id) {
+        <article class="minute">
+          <h3>{{ minute.date }}</h3>
+          <p>{{ minute.content }}</p>
+          <small class="muted">{{ minute.voters.length }} votant(s)</small>
+        </article>
       } @empty {
-        <li>Aucun membre.</li>
+        <p class="muted">Aucun procès-verbal.</p>
       }
-    </ul>
-
-    <h2>Procès-verbaux</h2>
-    @for (minute of minutes(); track minute.id) {
-      <article>
-        <h3>{{ minute.date }}</h3>
-        <p>{{ minute.content }}</p>
-        <small>{{ minute.voters.length }} votant(s)</small>
-      </article>
-    } @empty {
-      <p>Aucun procès-verbal.</p>
-    }
+    </app-collapse>
   }
 </section>

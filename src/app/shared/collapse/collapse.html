@@ -1,0 +1,20 @@
+<section class="collapse" [class.open]="open()">
+  <h2 class="collapse-title">
+    <button
+      type="button"
+      class="collapse-header"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="bodyId"
+      (click)="toggle()"
+    >
+      <span>{{ heading() }}</span>
+      <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
+    </button>
+  </h2>
+
+  <div class="collapse-body" [id]="bodyId" [attr.inert]="open() ? null : ''">
+    <div class="collapse-inner">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</section>
