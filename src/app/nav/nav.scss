@@ -4,17 +4,21 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 260px;
+  width: var(--nav-width);
   box-sizing: border-box;
-  padding-top: 8px;
-  background: #2a2185;
+  background: var(--blue);
   overflow: hidden;
   transition: width 0.3s;
 }
-.navigation.collapsed { width: 72px; }
+.navigation.collapsed { width: var(--nav-width-collapsed); }
 
-ul { list-style: none; margin: 0; padding: 0 0 0 12px; }
-li { margin-bottom: 4px; border-radius: 30px 0 0 30px; }
+ul { margin: 0; padding: 8px 0 0 12px; list-style: none; }
+
+li {
+  position: relative;
+  margin-bottom: 4px;
+  border-radius: 30px 0 0 30px;
+}
 
 .brand {
   display: flex;
@@ -23,16 +27,18 @@ li { margin-bottom: 4px; border-radius: 30px 0 0 30px; }
   margin-bottom: 12px;
   color: #fff;
   font-weight: 500;
+  pointer-events: none;
 }
 
-a, button {
+a,
+button {
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  height: 48px;
+  height: 52px;
   padding: 0;
   border: 0;
-  border-radius: 30px 0 0 30px;
   background: none;
   color: #fff;
   font: inherit;
@@ -40,8 +46,39 @@ a, button {
   text-decoration: none;
   cursor: pointer;
 }
-a:hover, button:hover, li.active a { background: #fff; color: #2a2185; }
-a:focus-visible, button:focus-visible { outline: 2px solid #b9c0ff; outline-offset: -2px; }
 
-.icon { display: flex; align-items: center; justify-content: center; min-width: 48px; }
+/* coins « creusés » au-dessus et en dessous de l'élément actif */
+@mixin curves {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+  }
+  &::before { top: -50px; box-shadow: 35px 35px 0 10px var(--bg); }
+  &::after { bottom: -50px; box-shadow: 35px -35px 0 10px var(--bg); }
+}
+
+li:not(.brand):hover,
+li.active { background: var(--bg); }
+
+li:not(.brand):hover > a,
+li:not(.brand):hover > button,
+li.active > a {
+  color: var(--blue);
+  @include curves;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #b9c0ff;
+  outline-offset: -4px;
+}
+
+.icon { display: flex; align-items: center; justify-content: center; min-width: 60px; }
 .title { padding: 0 10px; white-space: nowrap; }

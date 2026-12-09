@@ -1,4 +1,4 @@
-<nav class="navigation" [class.collapsed]="collapsed()">
+<nav class="navigation" [class.collapsed]="collapsed()" aria-label="Navigation principale">
   <ul>
     <li class="brand">
       <span class="icon"><mat-icon>account_balance</mat-icon></span>
@@ -7,31 +7,37 @@
 
     @if (isLogged()) {
       <li routerLinkActive="active">
-        <a routerLink="/users">
+        <a routerLink="/home" [attr.title]="collapsed() ? 'Accueil' : null">
+          <span class="icon"><mat-icon>dashboard</mat-icon></span>
+          <span class="title">Accueil</span>
+        </a>
+      </li>
+      <li routerLinkActive="active">
+        <a routerLink="/users" [attr.title]="collapsed() ? 'Utilisateurs' : null">
           <span class="icon"><mat-icon>group</mat-icon></span>
           <span class="title">Utilisateurs</span>
         </a>
       </li>
       <li routerLinkActive="active">
-        <a routerLink="/associations">
+        <a routerLink="/associations" [attr.title]="collapsed() ? 'Associations' : null">
           <span class="icon"><mat-icon>business</mat-icon></span>
           <span class="title">Associations</span>
         </a>
       </li>
       <li routerLinkActive="active">
-        <a routerLink="/search">
+        <a routerLink="/search" [attr.title]="collapsed() ? 'Rechercher' : null">
           <span class="icon"><mat-icon>search</mat-icon></span>
           <span class="title">Rechercher</span>
         </a>
       </li>
       <li routerLinkActive="active">
-        <a routerLink="/profile">
+        <a routerLink="/profile" [attr.title]="collapsed() ? 'Mon profil' : null">
           <span class="icon"><mat-icon>person</mat-icon></span>
           <span class="title">Mon profil</span>
         </a>
       </li>
       <li>
-        <button type="button" (click)="logout()">
+        <button type="button" (click)="logout()" [attr.title]="collapsed() ? 'Logout' : null">
           <span class="icon"><mat-icon>logout</mat-icon></span>
           <span class="title">Logout</span>
         </button>
