@@ -1,13 +1,12 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
 import { ApiHelperService } from '../services/api-helper.service';
 import { Association } from '../models/models';
 
 @Component({
   selector: 'app-associations-list',
-  imports: [MatTableModule, MatButtonModule, RouterLink],
+  imports: [MatTableModule, RouterLink],
   templateUrl: './associations-list.html',
 })
 export class AssociationsList implements OnInit {
