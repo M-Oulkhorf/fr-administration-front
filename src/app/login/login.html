@@ -1,6 +1,9 @@
 <div class="login-page">
   <div class="login-wrapper">
+    <span class="login-logo"><mat-icon>account_balance</mat-icon></span>
     <h1 class="login-header">Connexion</h1>
+    <p class="muted">Gestion des associations</p>
+
     <form class="login-form" [formGroup]="form" (ngSubmit)="login()">
       <mat-form-field class="full">
         <mat-label>Identifiant (id utilisateur)</mat-label>
@@ -13,9 +16,9 @@
         <input matInput type="password" formControlName="password" autocomplete="current-password" />
       </mat-form-field>
       @if (errorMessage()) {
-        <p class="error" role="alert">{{ errorMessage() }}</p>
+        <p class="alert alert-error" role="alert">{{ errorMessage() }}</p>
       }
-      <button mat-flat-button class="login-submit" type="submit">Se connecter</button>
+      <button class="btn btn-primary btn-pill btn-block login-submit" type="submit">Se connecter</button>
     </form>
   </div>
 </div>
