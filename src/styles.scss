@@ -1,8 +1,3 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
 html {
@@ -19,21 +14,182 @@ html {
   );
 }
 
+/* Couleur principale de la charte appliquée aux composants Material (champs, sélecteurs, cases…) */
+html {
+  --mat-sys-primary: #2a2185;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e4e2fb;
+  --mat-sys-on-primary-container: #14105c;
+}
+
+/* =============== Variables de la charte =============== */
+:root {
+  --blue: #2a2185;
+  --blue-dark: #1d1760;
+  --blue-light: rgba(42, 33, 133, 0.08);
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --text: #1f2033;
+  --text-muted: #5f6275;            /* contraste ≈ 6:1 sur blanc */
+  --line: rgba(31, 32, 51, 0.1);
+
+  --info: #0b4f7c;     --info-bg: #e5f1fb;
+  --success: #1e6b3a;  --success-bg: #e6f4ea;
+  --danger: #8c2f2f;   --danger-bg: #fbeaea;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 7px 25px rgba(31, 32, 51, 0.08);
+
+  --nav-width: 260px;
+  --nav-width-collapsed: 72px;
+}
+
+/* =============== Base =============== */
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
   height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--mat-sys-body-medium);
 }
-/* You can add global styles to this file, and also import other style files */
+
+h1 { margin: 0; color: var(--blue); font-size: 1.6rem; font-weight: 600; }
+h2 { margin: 24px 0 8px; color: var(--blue); font-size: 1.15rem; font-weight: 600; }
+a { color: var(--blue); }
+
+:focus-visible { outline: 3px solid #8f98ff; outline-offset: 2px; }
+
+.muted { color: var(--text-muted); }
+.page-title { margin: 8px 0 4px; }
+
+/* =============== Panneau blanc (équivalent des cartes du modèle) =============== */
+.panel {
+  margin-top: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.panel > h1 { margin-bottom: 16px; }
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.panel-header h2 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0; }
+
+/* =============== Boutons =============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--blue-dark); box-shadow: 0 4px 10px rgba(42, 33, 133, 0.3); }
+
+.btn-outline { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn-outline:hover:not(:disabled) { background: var(--blue-light); }
+
+.btn-pill { border-radius: 999px; }
+.btn-block { width: 100%; }
+
+/* =============== Badges (équivalent de .status du modèle) =============== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.chip:hover { filter: brightness(0.94); }
+.chip-info { background: var(--info-bg); color: var(--info); }
+.chip-brand { background: var(--blue-light); color: var(--blue); }
+.chip-danger { background: var(--danger-bg); color: var(--danger); }
+span.chip { cursor: default; }
+span.chip:hover { filter: none; }
+
+/* =============== Messages (équivalent du composant alert) =============== */
+.alert {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 4px solid;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+.alert-info { background: var(--info-bg); color: var(--info); border-color: var(--info); }
+.alert-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+.alert-error { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+/* =============== Formulaires en deux colonnes =============== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 24px;
+  max-width: 760px;
+}
+.form-grid mat-form-field { width: 100%; }
+.form-grid .full-row,
+.form-grid > .alert,
+.form-grid > p,
+.form-actions { grid-column: 1 / -1; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+@media (min-width: 768px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* =============== Tableaux =============== */
+.table-scroll { overflow-x: auto; }
+.panel table { width: 100%; border-collapse: collapse; background: transparent; }
+.panel th,
+.panel td,
+.panel .mat-mdc-header-cell,
+.panel .mat-mdc-cell {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.panel th,
+.panel .mat-mdc-header-cell { color: var(--text); font-weight: 600; }
+.panel tbody tr:hover,
+.panel tr.mat-mdc-row:hover { background: var(--blue-light); }
+.panel td.actions-cell { text-align: right; white-space: nowrap; }
+.panel td.actions-cell > * + * { margin-left: 8px; }
+
+/* =============== Fiches (infos, listes, procès-verbaux) =============== */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; margin: 0; }
+.info-grid dt { color: var(--text-muted); font-size: 0.85rem; }
+.info-grid dd { margin: 2px 0 0; font-weight: 500; }
+.plain-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.minute { margin-bottom: 12px; padding: 12px 16px; background: var(--bg); border-left: 4px solid var(--blue); border-radius: var(--radius-sm); }
+.minute h3 { margin: 0 0 4px; color: var(--blue); font-size: 1rem; }
+.minute p { margin: 0 0 6px; }
+
+/* =============== Accessibilité : réduire les animations si demandé =============== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
