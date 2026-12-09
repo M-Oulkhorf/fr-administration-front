@@ -1,6 +1,7 @@
 <section class="panel">
-  <h1>Rechercher par identifiant</h1>
-  <form class="stack" [formGroup]="form" (ngSubmit)="search()">
+  <header class="panel-header"><h1>Rechercher par identifiant</h1></header>
+
+  <form class="form-grid" [formGroup]="form" (ngSubmit)="search()">
     <mat-form-field>
       <mat-label>Type</mat-label>
       <mat-select formControlName="type">
@@ -9,7 +10,12 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field><mat-label>Id</mat-label><input matInput type="number" formControlName="id" /></mat-form-field>
-    @if (error()) { <p class="error">{{ error() }}</p> }
-    <button mat-flat-button type="submit" [disabled]="form.invalid">Rechercher</button>
+
+    @if (error()) {
+      <p class="alert alert-error" role="alert">{{ error() }}</p>
+    }
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Rechercher</button>
+    </div>
   </form>
 </section>

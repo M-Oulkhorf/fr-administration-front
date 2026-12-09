@@ -1,13 +1,19 @@
 <section class="panel">
-  <h1>Mon profil</h1>
-  <form class="stack" [formGroup]="form" (ngSubmit)="save()">
+  <header class="panel-header"><h1>Mon profil</h1></header>
+
+  <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
     <mat-form-field><mat-label>Nom</mat-label><input matInput formControlName="lastname" /></mat-form-field>
     <mat-form-field><mat-label>Prénom</mat-label><input matInput formControlName="firstname" /></mat-form-field>
-    <mat-form-field>
+    <mat-form-field class="full-row">
       <mat-label>Nouveau mot de passe (laisser vide pour ne pas changer)</mat-label>
       <input matInput type="password" formControlName="password" />
     </mat-form-field>
-    @if (message()) { <p>{{ message() }}</p> }
-    <button mat-flat-button type="submit">Enregistrer</button>
+
+    @if (message()) {
+      <p class="alert alert-info" role="status">{{ message() }}</p>
+    }
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+    </div>
   </form>
 </section>

@@ -1,0 +1,9 @@
+.role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 760px;
+}
+.role-row mat-form-field { flex: 1 1 260px; }
+.role-row .btn { margin-top: 8px; }

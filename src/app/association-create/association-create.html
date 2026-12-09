@@ -1,11 +1,23 @@
 <section class="panel">
-  <h1>Nouvelle association — étape {{ step() }}/3</h1>
-  @if (error()) { <p class="error">{{ error() }}</p> }
+  <header class="panel-header"><h1>Nouvelle association</h1></header>
+
+  <ol class="steps" aria-label="Progression">
+    @for (s of [1, 2, 3]; track s) {
+      <li [class.done]="step() > s" [class.current]="step() === s" [attr.aria-current]="step() === s ? 'step' : null">
+        <span class="step-dot">{{ s }}</span>
+        <span class="step-name">{{ s === 1 ? 'Association' : s === 2 ? 'Rôles' : 'Procès-verbal' }}</span>
+      </li>
+    }
+  </ol>
+
+  @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+  }
 
   @if (step() === 1) {
-    <form class="stack" [formGroup]="infoForm" (ngSubmit)="createAssociation()">
-      <mat-form-field><mat-label>Nom</mat-label><input matInput formControlName="name" /></mat-form-field>
-      <mat-form-field>
+    <form class="form-grid" [formGroup]="infoForm" (ngSubmit)="createAssociation()">
+      <mat-form-field class="full-row"><mat-label>Nom</mat-label><input matInput formControlName="name" /></mat-form-field>
+      <mat-form-field class="full-row">
         <mat-label>Membres</mat-label>
         <mat-select formControlName="idUsers" multiple>
           @for (u of users(); track u.id) {
@@ -13,31 +25,35 @@
           }
         </mat-select>
       </mat-form-field>
-      <button mat-flat-button type="submit" [disabled]="infoForm.invalid">Créer et continuer</button>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="infoForm.invalid">Créer et continuer</button>
+      </div>
     </form>
   }
 
   @if (step() === 2) {
-    <form class="stack" [formGroup]="rolesForm" (ngSubmit)="saveRoles()">
-      <p>Rôle de chaque membre (laisser vide = sans rôle) :</p>
+    <form class="form-grid" [formGroup]="rolesForm" (ngSubmit)="saveRoles()">
+      <p class="muted">Rôle de chaque membre (laisser vide = sans rôle) :</p>
       @for (u of members(); track u.id) {
         <mat-form-field>
           <mat-label>{{ u.firstname }} {{ u.lastname }}</mat-label>
           <input matInput [formControlName]="u.id" placeholder="ex. President" />
         </mat-form-field>
       }
-      <button mat-flat-button type="submit">Enregistrer et continuer</button>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Enregistrer et continuer</button>
+      </div>
     </form>
   }
 
   @if (step() === 3) {
-    <form class="stack" [formGroup]="minuteForm" (ngSubmit)="saveMinute()">
-      <p>Premier procès-verbal (facultatif) :</p>
+    <form class="form-grid" [formGroup]="minuteForm" (ngSubmit)="saveMinute()">
+      <p class="muted">Premier procès-verbal (facultatif) :</p>
       <mat-form-field><mat-label>Date</mat-label><input matInput formControlName="date" placeholder="12/12/2026" /></mat-form-field>
-      <mat-form-field><mat-label>Contenu</mat-label><textarea matInput rows="4" formControlName="content"></textarea></mat-form-field>
-      <div class="actions">
-        <button mat-flat-button type="submit" [disabled]="minuteForm.invalid">Enregistrer et terminer</button>
-        <button mat-button type="button" (click)="finish()">Passer</button>
+      <mat-form-field class="full-row"><mat-label>Contenu</mat-label><textarea matInput rows="4" formControlName="content"></textarea></mat-form-field>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="minuteForm.invalid">Enregistrer et terminer</button>
+        <button class="btn btn-outline" type="button" (click)="finish()">Passer</button>
       </div>
     </form>
   }

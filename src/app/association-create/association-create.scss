@@ -1,0 +1,36 @@
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+.step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.steps li.current { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+.steps li.current .step-dot { background: var(--blue); color: #fff; }
+.steps li.done .step-dot { background: var(--success); color: #fff; }
+.steps li.done { color: var(--success); }
+
+@media (max-width: 480px) {
+  .step-name { display: none; }
+}
