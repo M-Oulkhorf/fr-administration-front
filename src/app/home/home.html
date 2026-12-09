@@ -1,0 +1,56 @@
+<h1 class="page-title">Tableau de bord</h1>
+<p class="muted">Vue d'ensemble de la gestion des associations.</p>
+
+<section class="stats" aria-label="Chiffres clés">
+  <a class="stat-card" routerLink="/users">
+    <span class="stat-icon"><mat-icon>group</mat-icon></span>
+    <span>
+      <span class="stat-number">{{ usersCount() ?? '—' }}</span>
+      <span class="stat-label">Utilisateurs</span>
+    </span>
+  </a>
+
+  <a class="stat-card" routerLink="/associations">
+    <span class="stat-icon"><mat-icon>business</mat-icon></span>
+    <span>
+      <span class="stat-number">{{ associationsCount() ?? '—' }}</span>
+      <span class="stat-label">Associations</span>
+    </span>
+  </a>
+
+  <a class="stat-card" routerLink="/associations">
+    <span class="stat-icon"><mat-icon>description</mat-icon></span>
+    <span>
+      <span class="stat-number">{{ minutesCount() ?? '—' }}</span>
+      <span class="stat-label">Procès-verbaux</span>
+    </span>
+  </a>
+</section>
+
+<section class="panel">
+  <header class="panel-header">
+    <h2>Associations récentes</h2>
+    <a class="btn btn-primary" routerLink="/associations/new">Créer une association</a>
+  </header>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Nom</th><th>Membres</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (a of recent(); track a.id) {
+          <tr>
+            <td>{{ a.name }}</td>
+            <td>{{ a.members.length }}</td>
+            <td class="actions-cell">
+              <a class="chip chip-info" [routerLink]="['/associations', a.id]">Afficher</a>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3" class="muted">Aucune association pour le moment.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

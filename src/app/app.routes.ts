@@ -11,6 +11,7 @@ import { AssociationCreate } from './association-create/association-create';
 import { AssociationDetail } from './association-detail/association-detail';
 import { AssociationEdit } from './association-edit/association-edit';
 import { Search } from './search/search';
+import { Home } from './home/home';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -20,6 +21,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     children: [
+      { path: 'home', component: Home },
       { path: 'users', component: UsersList },
       { path: 'users/new', component: UserCreate },
       { path: 'users/:id', component: UserDetail },
@@ -29,7 +31,7 @@ export const routes: Routes = [
       { path: 'associations/:id', component: AssociationDetail },
       { path: 'associations/:id/edit', component: AssociationEdit },
       { path: 'search', component: Search },
-      { path: '', redirectTo: 'users', pathMatch: 'full' },
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
   },
   { path: '**', redirectTo: '' },

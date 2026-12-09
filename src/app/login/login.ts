@@ -30,7 +30,7 @@ export class Login implements OnInit {
 
   ngOnInit(): void {
     if (this.tokenStorageService.isLogged()) {
-      this.router.navigateByUrl('/users');
+      this.router.navigateByUrl('/home');
     }
   }
 
@@ -40,7 +40,7 @@ export class Login implements OnInit {
     this.api.post({ endpoint: '/auth/login', data: { username, password } })
       .then(response => {
         this.tokenStorageService.save(response.access_token, username);
-        this.router.navigateByUrl('/users');
+        this.router.navigateByUrl('/home');
       })
       .catch(() => this.errorMessage.set('Identifiant ou mot de passe incorrect.'));
   }
